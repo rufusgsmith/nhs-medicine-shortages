@@ -15,6 +15,29 @@ We only use August 2014 to November 2026, because those are the months where con
 - On a typical concession the NHS pays 1.45 times the normal price. Half of all concessions are between 1.2 and 2.4 times.
 - A few are much bigger. The largest was olanzapine 20mg in 2017, which went from £1.55 to £127 (82 times the normal price).
 
+## Predictions for November 2026
+
+We trained a model to guess which packs will go on concession in the next 3 months. It only looks at packs with no concession in the last 6 months, so it predicts new concessions. In testing (January 2024 to August 2026), 15.9% of the model's top 50 packs each month went on concession, against 9.4% for picking the packs with the most recent concessions and 2.0% for picking at random. It beat the average pack in all 32 test months.
+
+We used it to score the 3,089 packs in November 2026. These are the 10 most likely to go on concession by the end of February 2027:
+
+| Pack | Category | Concessions in last 2 years | Packs of same drug on concession now | Chance |
+|---|---|---|---|---|
+| Venlafaxine 225mg modified-release capsules 28 | M | 7 | 6 | 39.9% |
+| Venlafaxine 37.5mg modified-release capsules 28 | M | 0 | 6 | 35.3% |
+| Fluoxetine 30mg capsules 30 | M | 0 | 5 | 27.1% |
+| Propranolol 80mg tablets 56 | M | 8 | 4 | 24.2% |
+| Lamotrigine 100mg dispersible tablets sugar free 56 | M | 0 | 4 | 20.3% |
+| Atorvastatin 10mg tablets 28 | M | 0 | 3 | 14.9% |
+| Gliclazide 30mg modified-release tablets 28 | M | 0 | 3 | 14.9% |
+| Risperidone 500microgram tablets 20 | M | 9 | 2 | 13.4% |
+| Co-codamol 30mg/500mg effervescent tablets 100 | M | 4 | 2 | 11.8% |
+| Co-codamol 30mg/500mg effervescent tablets 32 | M | 4 | 2 | 11.8% |
+
+- All 20 of the top packs are category M, even though only 304 of the 3,089 packs are.
+- Within category M, the biggest signal is other packs of the same drug already being on concession. Venlafaxine 37.5mg has had no concession in 2 years but scores 35.3% because 6 other venlafaxine packs are on concession now.
+- The average pack scores 0.8%, so even a 10% score is a big warning.
+
 ## Decisions
 
 Each notebook ends with a decision log explaining the choices we made, such as dropping rows with no BNF code and using the median instead of the average.
