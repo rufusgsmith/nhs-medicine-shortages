@@ -19,7 +19,7 @@ We only use August 2014 to November 2026, because those are the months where con
 
 We trained a model to guess which packs will go on concession in the next 3 months. It only looks at packs with no concession in the last 6 months, so it predicts new concessions. In testing (January 2024 to August 2026, retraining each month on only the data known by then), 16.4% of the model's top 50 packs each month went on concession, against 9.4% for picking the packs with the most recent concessions and 2.0% for picking at random. It beat the average pack in all 32 test months.
 
-We then retrained it on all the data and used it to score the 3,089 packs in November 2026. Its raw scores came out too low, because concessions are more common now than in the 10 years it learns from, so we re-fitted them to the last 12 months of known answers. These are the 10 most likely to go on concession by the end of February 2027:
+We then retrained it on all the data and used it to score the 3,089 packs in November 2026. The raw scores were too low, as concessions are more common now, so we calibrated them on the last 12 known months. These are the 10 most likely to go on concession by the end of February 2027:
 
 | Pack | Category | Concessions in last 2 years | Packs of same drug on concession now | Chance |
 |---|---|---|---|---|
