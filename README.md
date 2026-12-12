@@ -12,7 +12,7 @@ For the cost to the NHS we also use the NHSBSA's Prescription Cost Analysis (PCA
 
 ## Main findings
 
-- Concessions cost the NHS in England about **£306m** extra in the 12 months to September 2026. September 2026 alone was £44m, 3 times September 2025. Our method gives £110m for the 12 months to August 2022, close to OpenPrescribing's £107m.
+- Concessions cost the NHS in England about **£306m** extra in the 12 months to September 2026. September 2026 alone was £44m, 3 times September 2025. Our method gives £110m for the 12 months to August 2022, close to OpenPrescribing's £107m ([Pharmaceutical Journal](https://pharmaceutical-journal.com/article/news/extra-cost-of-drug-concessions-reaches-highest-levels-for-more-than-two-years)). £306m is on the low side: since April 2023 the discount comes off the normal price but not the concession price, and counting it that way gives about £341m.
 - The number of packs on concession hit a record in 2026.
 - Category M packs go on concession far more often than category A or C.
 - On a typical concession the NHS pays 1.45 times the normal price. Half of all concessions are between 1.2 and 2.4 times.
@@ -22,7 +22,7 @@ For the cost to the NHS we also use the NHSBSA's Prescription Cost Analysis (PCA
 
 ## Predictions for November 2026
 
-We trained a model to guess which packs will go on concession in the next 3 months. It only looks at packs with no concession in the last 6 months, so it predicts new concessions. In testing (January 2024 to August 2026, retraining each month on only the data known by then), 16.4% of the model's top 50 packs each month went on concession, against 9.4% for picking the packs with the most recent concessions and 2.0% for picking at random. It beat the average pack in all 32 test months.
+We trained a model to guess which packs will go on concession in the next 3 months. It only looks at packs with no concession in the last 6 months, so it predicts new concessions. In testing (January 2024 to August 2026, retraining each month on only the data known by then), 16.4% of the model's top 50 packs each month went on concession, against 9.4% for picking the packs with the most recent concessions and 2.0% for picking at random. The list is mostly category M packs, but it does better than picking category M packs at random (17.2% against 10.5%), and it beat the simple rule in 26 of 32 months, with 4 ties.
 
 We then retrained it on all the data and used it to score the 3,089 packs in November 2026. The raw scores were too low, as concessions are more common now, so we calibrated them on the last 12 known months. These are the 10 most likely to go on concession by the end of February 2027:
 
@@ -70,28 +70,29 @@ Sorting by expected cost, the top 50 packs cover £2.6m a month, against £0.9m 
 
 ## Replaying past months
 
-To check the money list works, we went back to every month from January 2024 to June 2026 and made each list using only the data known at the start of that month. Then we added up what the concessions each list caught really cost over the next 3 months.
+To check the money list works, we went back to every month from January 2024 to June 2026 and made each list at the end of that month, using only the data known by then (the list uses that month's concessions). Then we added up what the concessions each list caught really cost over the next 3 months.
 
 | Top 50 sorted by | Concessions caught | Real extra cost of those concessions |
 |---|---|---|
 | Chance | 212 | £35m |
 | Cost if conceded, ignoring chance | 92 | £98m |
 | Expected cost (chance × cost if conceded) | 153 | £143m |
+| The 50 biggest category M medicines, no model | 147 | £141m |
 
 All new concessions in those months cost £384m.
 
 - The money list caught 37% of that, against 9% for the chance list. It catches fewer concessions but bigger ones, and won in 19 of the 30 months.
-- Sorting by size alone gets £98m, because most common medicines never go on concession. This means the prediction still matters.
-- In November 2025 both lists caught 8 concessions. The chance list's cost £0.5m and the money list's £10.0m, mostly aspirin 75mg dispersible (£6.4m) and fluoxetine 20mg (£1.6m).
+- But the 50 biggest category M medicines, with no model at all, do almost as well (£141m) and beat the money list in 9 of 30 months. So the money list's gain comes mostly from picking big category M medicines, not from the model. Sorting by size across all categories gets only £98m, because category A and C medicines rarely go on concession.
+- In November 2025 both lists caught 8 concessions. The chance list's cost £0.5m and the money list's £10.0m, mostly aspirin 75mg dispersible (£6.4m) and fluoxetine 20mg (£1.6m). Aspirin was there because so much of it is used. Its 6.6% chance was the default about half of category M packs got that month.
 
 The 3-month windows overlap, so £143m isn't the cost of one year, but every list is counted the same way.
 
 ## Who would use it
 
-The watchlist comes out at the start of each month and looks up to 3 months ahead, so people have time to act.
+The watchlist can be made once a month's concessions are known, and looks up to 3 months ahead. In testing, 40% of the concessions it caught started the next month, 35% the month after and 25% in the third month, so the time to act is often short.
 
-- DHSC and NHS England agree concession prices. They could see which medicines might run short and ask suppliers to make more before the price goes up.
 - ICB medicines teams pay for prescribing out of their budgets. The money watchlist shows which concessions would cost them most, like omeprazole 20mg at about £2.5m a month across England, so they can plan how much they're likely to spend each month.
+- DHSC and NHS England agree concession prices. They could see which medicines might run short and ask suppliers to make more before the price goes up.
 - Pharmacies lose money when they can't buy a medicine at the tariff price. They could stock up on packs near the top of the list while they're still cheap, before they go on concession.
 
 ## How to run
