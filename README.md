@@ -18,24 +18,26 @@ For the cost to the NHS we also use the NHSBSA's Prescription Cost Analysis (PCA
 - On a typical concession the NHS pays 1.45 times the normal price. Half of all concessions are between 1.2 and 2.4 times.
 - A few are much bigger. The largest was olanzapine 20mg in 2017, which went from £1.55 to £127 (82 times the normal price).
 
+![Extra cost of concessions to the NHS in England each month, January 2021 to September 2026](concession-cost.png)
+
 ## Predictions for November 2026
 
 We trained a model to guess which packs will go on concession in the next 3 months. It only looks at packs with no concession in the last 6 months, so it predicts new concessions. In testing (January 2024 to August 2026, retraining each month on only the data known by then), 16.4% of the model's top 50 packs each month went on concession, against 9.4% for picking the packs with the most recent concessions and 2.0% for picking at random. It beat the average pack in all 32 test months.
 
 We then retrained it on all the data and used it to score the 3,089 packs in November 2026. The raw scores were too low, as concessions are more common now, so we calibrated them on the last 12 known months. These are the 10 most likely to go on concession by the end of February 2027:
 
-| Pack | Category | Concessions in last 2 years | Packs of same drug on concession now | Chance |
-|---|---|---|---|---|
-| Venlafaxine 225mg modified-release capsules 28 | M | 7 | 6 | 60.4% |
-| Venlafaxine 37.5mg modified-release capsules 28 | M | 0 | 6 | 53.2% |
-| Propranolol 80mg tablets 56 | M | 8 | 4 | 45.6% |
-| Fluoxetine 30mg capsules 30 | M | 0 | 5 | 45.3% |
-| Lamotrigine 100mg dispersible tablets sugar free 56 | M | 0 | 4 | 37.6% |
-| Risperidone 500microgram tablets 20 | M | 9 | 2 | 31.6% |
-| Atorvastatin 10mg tablets 28 | M | 0 | 3 | 30.4% |
-| Gliclazide 30mg modified-release tablets 28 | M | 0 | 3 | 30.4% |
-| Amoxicillin 3g oral powder sachets sugar free 2 | A | 0 | 8 | 30.2% |
-| Amoxicillin 500mg/5ml oral suspension sugar free 100ml | A | 0 | 8 | 30.2% |
+| Pack | Chance | Why |
+|---|---|---|
+| Venlafaxine 225mg modified-release capsules 28 | 60.4% | category M, 6 other venlafaxine packs on concession now, on concession 7 of the last 24 months |
+| Venlafaxine 37.5mg modified-release capsules 28 | 53.2% | category M, 6 other venlafaxine packs on concession now, but no concession in the last 2 years |
+| Propranolol 80mg tablets 56 | 45.6% | category M, 4 other propranolol packs on concession now, on concession 8 of the last 24 months |
+| Fluoxetine 30mg capsules 30 | 45.3% | category M, 5 other fluoxetine packs on concession now, but no concession in the last 2 years |
+| Lamotrigine 100mg dispersible tablets sugar free 56 | 37.6% | category M, 4 other lamotrigine packs on concession now, but no concession in the last 2 years |
+| Risperidone 500microgram tablets 20 | 31.6% | category M, 2 other risperidone packs on concession now, on concession 9 of the last 24 months |
+| Atorvastatin 10mg tablets 28 | 30.4% | category M, 3 other atorvastatin packs on concession now, but no concession in the last 2 years |
+| Gliclazide 30mg modified-release tablets 28 | 30.4% | category M, 3 other gliclazide packs on concession now, but no concession in the last 2 years |
+| Amoxicillin 3g oral powder sachets sugar free 2 | 30.2% | 8 other amoxicillin packs on concession now, category A, but no concession in the last 2 years |
+| Amoxicillin 500mg/5ml oral suspension sugar free 100ml | 30.2% | 8 other amoxicillin packs on concession now, category A, but no concession in the last 2 years |
 
 - 18 of the top 20 packs are category M, even though only 304 of the 3,089 packs are. The other 2 are amoxicillin (category A), which has 8 other packs on concession now.
 - Within category M, the biggest signal is other packs of the same drug already being on concession. Venlafaxine 37.5mg has had no concession in 2 years but has a 53.2% chance because 6 other venlafaxine packs are on concession now.
