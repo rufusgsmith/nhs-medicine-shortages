@@ -66,6 +66,14 @@ Sorting by expected cost, the top 50 packs cover **£2.6m a month**, against £0
 - Venlafaxine 225mg is the most likely concession but only sixth by cost, because much less of it is prescribed.
 - Omeprazole 20mg has a lower chance (14%), but about 95 million capsules are handed out a month, so a concession would cost about £2.5m a month.
 
+## Who would use it
+
+The watchlist comes out at the start of each month and looks up to 3 months ahead, so people have time to act.
+
+- DHSC and NHS England agree concession prices. They could see which medicines might run short and ask suppliers to make more before the price goes up.
+- ICB medicines teams pay for prescribing out of their budgets. The money watchlist shows which concessions would cost them most, like omeprazole 20mg at about £2.5m a month across England, so they can plan how much they're likely to spend each month.
+- Pharmacies lose money when they can't buy a medicine at the tariff price. They could stock up on packs near the top of the list while they're still cheap, before they go on concession.
+
 ## Decisions
 
 Each notebook ends with a decision log explaining the choices we made, such as dropping rows with no BNF code and using the median instead of the average.
