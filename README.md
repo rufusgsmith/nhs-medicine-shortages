@@ -50,7 +50,7 @@ A concession on a rarely used medicine costs very little, but one on a very comm
 - **cost if conceded**: how much extra the NHS would pay each month if it went on concession (usual price rise × price per tablet × tablets handed out per month)
 - **expected cost**: chance × cost if conceded
 
-Sorting by expected cost, the top 50 packs cover **£2.6m a month**, against £0.9m for the top 50 by chance. Only 12 packs are on both lists.
+Sorting by expected cost, the top 50 packs cover £2.6m a month, against £0.9m for the top 50 by chance. Only 12 packs are on both lists.
 
 | Pack | Category | Chance | Cost if conceded (per month) | Expected cost (per month) |
 |---|---|---|---|---|
@@ -67,6 +67,24 @@ Sorting by expected cost, the top 50 packs cover **£2.6m a month**, against £0
 
 - Venlafaxine 225mg is the most likely concession but only sixth by cost, because much less of it is prescribed.
 - Omeprazole 20mg has a lower chance (14%), but about 95 million capsules are handed out a month, so a concession would cost about £2.5m a month.
+
+## Replaying past months
+
+To check the money list works, we went back to every month from January 2024 to June 2026 and made each list using only the data known at the start of that month. Then we added up what the concessions each list caught really cost over the next 3 months.
+
+| Top 50 sorted by | Concessions caught | Real extra cost of those concessions |
+|---|---|---|
+| Chance | 212 | £35m |
+| Cost if conceded, ignoring chance | 92 | £98m |
+| Expected cost (chance × cost if conceded) | 153 | £143m |
+
+All new concessions in those months cost £384m.
+
+- The money list caught 37% of that, against 9% for the chance list. It catches fewer concessions but bigger ones, and won in 19 of the 30 months.
+- Sorting by size alone gets £98m, because most common medicines never go on concession. This means the prediction still matters.
+- In November 2025 both lists caught 8 concessions. The chance list's cost £0.5m and the money list's £10.0m, mostly aspirin 75mg dispersible (£6.4m) and fluoxetine 20mg (£1.6m).
+
+The 3-month windows overlap, so £143m isn't the cost of one year, but every list is counted the same way.
 
 ## Who would use it
 
