@@ -8,8 +8,11 @@ The data is the NHS Drug Tariff. One row is one pack of a medicine in one month.
 
 We only use August 2014 to November 2026, because those are the months where concessions are recorded.
 
+For the cost to the NHS we also use the NHSBSA's Prescription Cost Analysis (PCA), which says how much of each medicine was handed out in England each month from January 2021. We join it to the tariff on BNF code.
+
 ## Main findings
 
+- Concessions cost the NHS in England about **£306m** extra in the 12 months to September 2026. September 2026 alone was £44m, 3 times September 2025. Our method gives £110m for the 12 months to August 2022, close to OpenPrescribing's £107m.
 - The number of packs on concession hit a record in 2026.
 - Category M packs go on concession far more often than category A or C.
 - On a typical concession the NHS pays 1.45 times the normal price. Half of all concessions are between 1.2 and 2.4 times.
@@ -37,6 +40,31 @@ We then retrained it on all the data and used it to score the 3,089 packs in Nov
 - 18 of the top 20 packs are category M, even though only 304 of the 3,089 packs are. The other 2 are amoxicillin (category A), which has 8 other packs on concession now.
 - Within category M, the biggest signal is other packs of the same drug already being on concession. Venlafaxine 37.5mg has had no concession in 2 years but has a 53.2% chance because 6 other venlafaxine packs are on concession now.
 - The average pack's chance is 2.8%, so even 10% is a big warning.
+
+## Which ones would cost the most
+
+A concession on a rarely used medicine costs very little, but one on a very common medicine can cost millions. So for each pack we work out:
+
+- **cost if conceded**: how much extra the NHS would pay each month if it went on concession (usual price rise × price per tablet × tablets handed out per month)
+- **expected cost**: chance × cost if conceded
+
+Sorting by expected cost, the top 50 packs cover **£2.6m a month**, against £0.9m for the top 50 by chance. Only 12 packs are on both lists.
+
+| Pack | Category | Chance | Cost if conceded (per month) | Expected cost (per month) |
+|---|---|---|---|---|
+| Omeprazole 20mg gastro-resistant capsules 28 | M | 14.4% | £2.47m | £355k |
+| Metformin 500mg tablets 28 | M | 24.1% | £956k | £230k |
+| Furosemide 40mg tablets 28 | M | 14.4% | £955k | £137k |
+| Valaciclovir 500mg tablets 10 | M | 17.7% | £586k | £104k |
+| Amlodipine 5mg tablets 28 | M | 14.4% | £667k | £96k |
+| Venlafaxine 225mg modified-release capsules 28 | M | 60.4% | £158k | £96k |
+| Lansoprazole 30mg gastro-resistant capsules 28 | M | 24.1% | £394k | £95k |
+| Fenofibrate micronised 267mg capsules 28 | M | 25.2% | £343k | £86k |
+| Nitrofurantoin 100mg modified-release capsules 14 | M | 14.4% | £571k | £82k |
+| Naproxen 500mg gastro-resistant tablets 56 | M | 16.6% | £462k | £77k |
+
+- Venlafaxine 225mg is the most likely concession but only sixth by cost, because much less of it is prescribed.
+- Omeprazole 20mg has a lower chance (14%), but about 95 million capsules are handed out a month, so a concession would cost about £2.5m a month.
 
 ## Decisions
 
