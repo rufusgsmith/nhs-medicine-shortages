@@ -110,7 +110,7 @@ Then run the notebooks in this order:
 4. evaluate-model
 5. cost
 
-xgboost-model was an experiment for using an XGBoost model instead of a linear regression model, which ended up being worse so you dont have to run it.
+xgboost-model was an experiment for using an XGBoost model instead of a logistic regression model, which ended up being worse so you dont have to run it.
 
 ## Decisions
 
