@@ -76,6 +76,24 @@ The watchlist comes out at the start of each month and looks up to 3 months ahea
 - ICB medicines teams pay for prescribing out of their budgets. The money watchlist shows which concessions would cost them most, like omeprazole 20mg at about £2.5m a month across England, so they can plan how much they're likely to spend each month.
 - Pharmacies lose money when they can't buy a medicine at the tariff price. They could stock up on packs near the top of the list while they're still cheap, before they go on concession.
 
+## How to run
+
+Install the libraries (Python 3.11 or newer):
+
+```
+pip install -r requirements.txt
+```
+
+Then run the notebooks in this order: 
+
+1. clean-data
+2. explore-data
+3. train-model
+4. evaluate-model
+5. cost
+
+xgboost-model was an experiment for using an XGBoost model instead of a linear regression model, which ended up being worse so you dont have to run it.
+
 ## Decisions
 
 Each notebook ends with a decision log explaining the choices we made, such as dropping rows with no BNF code and using the median instead of the average.
